@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIVEAWAY Weekly Pass Diamond — Mobile Legends</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Exo+2:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --blue: #00C8FF;
+    --dark: #050A1A;
+    --dark2: #0A1530;
+    --dark3: #111F40;
+    --red: #FF2D55;
+    --green: #00FF88;
+    --text: #E8F0FF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG Animated */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,200,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,165,0,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+    opacity: 0.4;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 0 30px;
+    animation: fadeDown 0.8s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    padding: 5px 18px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(255,215,0,0.4);
+    animation: pulse-gold 2s ease-in-out infinite;
+  }
+  @keyframes pulse-gold {
+    0%,100% { box-shadow: 0 0 15px rgba(255,215,0,0.4); }
+    50% { box-shadow: 0 0 35px rgba(255,215,0,0.8); }
+  }
+
+  .title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 2px;
+    background: linear-gradient(180deg, #fff 0%, var(--blue) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(0,200,255,0.5));
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: rgba(232,240,255,0.5);
+    letter-spacing: 4px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* PRIZE CARD */
+  .prize-card {
+    background: linear-gradient(135deg, rgba(0,200,255,0.08), rgba(255,165,0,0.08));
+    border: 1px solid rgba(0,200,255,0.3);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .prize-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent 0deg, rgba(0,200,255,0.05) 60deg, transparent 120deg);
+    animation: rotate 8s linear infinite;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .diamond-icon {
+    font-size: 64px;
+    filter: drop-shadow(0 0 20px rgba(0,200,255,0.8));
+    animation: float 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .prize-info { flex: 1; }
+  .prize-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .prize-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .prize-desc {
+    font-size: 13px;
+    color: rgba(232,240,255,0.6);
+    margin-top: 6px;
+  }
+  .prize-count {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 1;
+  }
+  .prize-count span {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,215,0,0.6);
+    letter-spacing: 2px;
+  }
+
+  /* DEADLINE */
+  .deadline-bar {
+    background: rgba(255,45,85,0.1);
+    border: 1px solid rgba(255,45,85,0.3);
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .deadline-dot {
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1s ease-in-out infinite;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--red);
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+  .deadline-text { font-size: 13px; color: rgba(232,240,255,0.7); }
+  .deadline-text strong { color: var(--red); font-weight: 600; }
+
+  /* COUNTDOWN */
+  .countdown-section {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .countdown-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(232,240,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .countdown-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+  .cd-box {
+    background: var(--dark3);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 12px;
+    width: 72px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .cd-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    color: var(--blue);
+    text-shadow: 0 0 12px rgba(0,200,255,0.6);
+    line-height: 1;
+  }
+  .cd-label { font-size: 10px; color: rgba(232,240,255,0.4); letter-spacing: 1px; margin-top: 4px; }
+
+  /* STEPS */
+  .steps-section {
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,215,0,0.3), transparent);
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .step:hover {
+    border-color: rgba(0,200,255,0.2);
+    background: rgba(0,200,255,0.04);
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #0066FF);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(0,200,255,0.4);
+  }
+  .step-text { font-size: 14px; line-height: 1.5; color: rgba(232,240,255,0.8); }
+  .step-text strong { color: var(--blue); }
+
+  /* FORM */
+  .form-section {
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .form-card {
+    background: var(--dark2);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 20px;
+    padding: 28px 24px;
+  }
+  .form-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .form-subtitle {
+    font-size: 13px;
+    color: rgba(232,240,255,0.5);
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  label .req { color: var(--red); margin-left: 3px; }
+
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,200,255,0.1);
+  }
+  input::placeholder, textarea::placeholder { color: rgba(232,240,255,0.25); }
+  textarea { resize: vertical; min-height: 80px; }
+  select option { background: var(--dark2); }
+
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .radio-item, .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.2s;
+  }
+  .radio-item:hover, .check-item:hover {
+    border-color: rgba(0,200,255,0.25);
+    background: rgba(0,200,255,0.05);
+  }
+  .radio-item input, .check-item input { display: none; }
+  .radio-custom, .check-custom {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .check-custom { border-radius: 5px; }
+  .radio-item input:checked ~ .radio-custom {
+    border-color: var(--blue);
+    background: var(--blue);
+    box-shadow: 0 0 8px rgba(0,200,255,0.5);
+  }
+  .radio-item input:checked ~ .radio-custom::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .check-item input:checked ~ .check-custom {
+    border-color: var(--green);
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(0,255,136,0.5);
+  }
+  .check-item input:checked ~ .check-custom::after {
+    content: '✓';
+    font-size: 11px;
+    color: #000;
+    font-weight: 700;
+  }
+  .radio-item span:last-child, .check-item span:last-child {
+    font-size: 14px;
+    color: rgba(232,240,255,0.75);
+  }
+
+  /* RANGE */
+  .range-wrapper { position: relative; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.1);
+    outline: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #0066FF);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,200,255,0.5);
+  }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(232,240,255,0.4);
+    margin-top: 6px;
+  }
+  .range-value {
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 20px;
+    color: var(--blue);
+    margin-top: 8px;
+  }
+
+  /* DIVIDER */
+  .form-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 24px 0;
+  }
+
+  /* SUBMIT */
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    color: #000;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 30px rgba(255,165,0,0.4);
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(255,165,0,0.6);
+  }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .submit-btn:hover::after { opacity: 1; }
+
+  /* SUCCESS */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,10,26,0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease both;
+  }
+  .success-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .success-card {
+    background: var(--dark2);
+    border: 1px solid rgba(0,255,136,0.3);
+    border-radius: 24px;
+    padding: 48px 36px;
+    text-align: center;
+    max-width: 360px;
+    animation: popIn 0.4s 0.1s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-icon { font-size: 64px; margin-bottom: 16px; }
+  .success-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .success-text { font-size: 14px; color: rgba(232,240,255,0.6); line-height: 1.6; }
+  .ticket-id {
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 20px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    color: var(--green);
+    letter-spacing: 2px;
+  }
+  .close-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 28px;
+    color: rgba(232,240,255,0.6);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .close-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+  /* NOTE */
+  .note-box {
+    background: rgba(255,165,0,0.06);
+    border: 1px solid rgba(255,165,0,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 28px;
+    font-size: 13px;
+    color: rgba(232,240,255,0.55);
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .note-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  @media (max-width: 480px) {
+    .prize-card { flex-direction: column; text-align: center; }
+    .cd-box { width: 60px; }
+    .cd-num { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Success Overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">🎯</div>
+    <div class="success-title">BERHASIL MENDAFTAR!</div>
+    <p class="success-text">Kamu telah masuk dalam undian.<br>Nomor tiket pesertamu:</p>
+    <div class="ticket-id" id="ticketId">GW-MLBB-00000</div>
+    <p class="success-text">Pengumuman pemenang akan diumumkan setelah periode giveaway berakhir. Pantau terus akun kami!</p>
+    <br>
+    <button class="close-btn" onclick="closeSuccess()">Tutup</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">⚡ Event Terbatas — Sekali Saja!</div>
+    <h1 class="title">GIVEAWAY</h1>
+    <h1 class="title" style="font-size: clamp(20px,5vw,42px); margin-top:4px;">WEEKLY PASS DIAMOND</h1>
+    <p class="subtitle">Mobile Legends Bang Bang</p>
+  </div>
+
+  <!-- PRIZE CARD -->
+  <div class="prize-card">
+    <div class="diamond-icon">💎</div>
+    <div class="prize-info">
+      <div class="prize-label">🏆 Hadiah Utama</div>
+      <div class="prize-name">Weekly Diamond Pass<br>+ 500 Diamond</div>
+      <div class="prize-desc">Berlaku untuk semua server • Langsung ke akun pemenang</div>
+    </div>
+    <div class="prize-count">3<span>Pemenang</span></div>
+  </div>
+
+  <!-- DEADLINE -->
+  <div class="deadline-bar">
+    <div class="deadline-dot"></div>
+    <div class="deadline-text">Giveaway berakhir pada <strong>Minggu, 2 Maret 2026 pukul 23:59 WIB</strong> — Jangan sampai ketinggalan!</div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-section">
+    <div class="countdown-label">Sisa Waktu Pendaftaran</div>
+    <div class="countdown-boxes">
+      <div class="cd-box"><div class="cd-num" id="cd-days">06</div><div class="cd-label">HARI</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">23</div><div class="cd-label">JAM</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">59</div><div class="cd-label">MENIT</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">DETIK</div></div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps-section">
+    <div class="section-title">Cara Ikut</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Isi kuesioner</strong> di bawah dengan jujur dan lengkap.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Tunggu pengumuman</strong> pemenang pada Senin, 3 Maret 2026 pukul 12.00 WIB.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Pemenang dihubungi</strong> via WhatsApp dalam 24 jam setelah pengumuman.</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section">
+    <div class="form-card" style="text-align:center;">
+      <div class="form-title">📋 Formulir Pendaftaran Giveaway</div>
+      <div class="form-subtitle" style="margin-bottom:28px;">Klik tombol di bawah untuk mengisi kuesioner pendaftaran via Google Form. Pastikan kamu mengisi dengan jujur dan lengkap!</div>
+
+      <div style="font-size:64px; margin-bottom:16px; animation: float 3s ease-in-out infinite;">📝</div>
+
+      <p style="font-size:13px; color:rgba(232,240,255,0.5); margin-bottom:28px; line-height:1.7;">
+        Kuesioner akan dibuka di tab baru.<br>
+        Satu akun hanya boleh mengisi <strong style="color:var(--gold)">satu kali</strong>.
+      </p>
+
+      <a href="https://forms.gle/158fYJ3teYNztxTLA" target="_blank" class="submit-btn" style="display:block; text-decoration:none; padding:16px;">
+        🎯 ISI KUESIONER SEKARANG!
+      </a>
+
+      <p style="font-size:12px; color:rgba(232,240,255,0.3); margin-top:16px; letter-spacing:1px;">
+        Powered by Google Forms
+      </p>
+    </div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-box">
+    <strong>⚠️ Ketentuan Giveaway</strong>
+    Giveaway terbuka untuk semua pemain ML aktif di Indonesia. Pendaftar wajib mengikuti akun resmi kami. Pemenang dipilih secara acak menggunakan sistem random dari semua peserta yang telah memenuhi semua syarat. Hadiah tidak dapat dipindahtangankan atau ditukar dengan uang tunai. Satu akun Instagram = satu kesempatan. Keputusan panitia bersifat mutlak dan tidak dapat diganggu gugat.
+  </div>
+
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:-${Math.random()*4}s;`;
+    starsEl.appendChild(s);
+  }
+
+  // Countdown
+  const endDate = new Date('2026-03-02T23:59:00+07:00');
+  function updateCountdown() {
+    const now = new Date();
+    let diff = endDate - now;
+    if (diff < 0) diff = 0;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Range
+  function updateRange(v) {
+    document.getElementById('rangeVal').textContent = v + ' / 10';
+  }
+
+  // Progress
+  const formInputs = document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), select, textarea');
+  formInputs.forEach(el => el.addEventListener('input', updateProgress));
+  document.querySelectorAll('input[type="radio"]').forEach(el => el.addEventListener('change', updateProgress));
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => el.addEventListener('change', updateProgress));
+
+  function updateProgress() {
+    const required = document.querySelectorAll('[required]');
+    let filled = 0;
+    required.forEach(el => {
+      if (el.type === 'radio') {
+        const group = document.querySelectorAll(`input[name="${el.name}"]:checked`);
+        if (group.length > 0) filled++;
+      } else if (el.type === 'checkbox') {
+        if (el.checked) filled++;
+      } else if (el.value.trim()) {
+        filled++;
+      }
+    });
+    // Deduplicate radio groups
+    const radioNames = [...new Set([...document.querySelectorAll('input[type="radio"][required]')].map(r=>r.name))];
+    let radioFilled = radioNames.filter(name => document.querySelector(`input[name="${name}"]:checked`)).length;
+    const nonRadioRequired = [...document.querySelectorAll('[required]:not([type="radio"])')];
+    let nonRadioFilled = nonRadioRequired.filter(el => {
+      if (el.type === 'checkbox') return el.checked;
+      return el.value.trim();
+    }).length;
+    const total = radioNames.length + nonRadioRequired.length;
+    const totalFilled = radioFilled + nonRadioFilled;
+    const pct = total > 0 ? Math.round((totalFilled / total) * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  // Submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+
+    // Check radio groups
+    const radioGroups = ['lama_main', 'frekuensi', 'harapan'];
+    for (const name of radioGroups) {
+      if (!document.querySelector(`input[name="${name}"]:checked`)) {
+        alert(`Harap isi semua pertanyaan yang wajib diisi!`);
+        return;
+      }
+    }
+
+    // Check checkboxes for role (at least 1)
+    const roles = document.querySelectorAll('input[name="role"]:checked');
+    if (roles.length === 0) {
+      alert('Pilih minimal satu role favorit!');
+      return;
+    }
+
+    // Generate ticket
+    const ticket = 'GW-MLBB-' + String(Math.floor(10000 + Math.random() * 90000));
+    document.getElementById('ticketId').textContent = ticket;
+    document.getElementById('successOverlay').classList.add('show');
+    form.reset();
+    updateRange(7);
+    document.getElementById('progressFill').style.width = '0%';
+  }
+
+  function closeSuccess() {
+    document.getElementById('successOverlay').classList.remove('show');
+  }
+</script>
+</body>
+</html>
